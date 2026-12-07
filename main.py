@@ -19,7 +19,10 @@ def main() -> None:
     # file must hold exactly the line, nothing more.
     assert 1 <= len(text) <= 180, f"roast is {len(text)} chars, gate is 1-180"
     out.write_text(text, encoding="utf-8")
-    print(f"wrote {out} ({len(text)} chars)")
+    # Read it back: the scored artifact is this file, so prove the write
+    # landed exactly as intended before reporting success.
+    assert out.read_text(encoding="utf-8") == text, "entry.txt mismatch after write"
+    print(f"wrote {out} ({len(text)} chars, verified)")
 
 if __name__ == "__main__":
     main()
